@@ -49,9 +49,6 @@ function addMessage(tags, user, text) {
   const displayName = tags["display-name"] || user;
   if (isBanned(text) || isBanned(displayName)) return;
 
-  const nearBottom =
-    chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 80;
-
   const div = document.createElement("div");
   div.className = "msg";
   const color = /^#[0-9a-fA-F]{6}$/.test(tags["color"]) ? tags["color"] : "#9147ff";
@@ -74,7 +71,7 @@ function addMessage(tags, user, text) {
   div.innerHTML = renderNote(tags) + str;
   chatEl.appendChild(div);
 
-  if (nearBottom) chatEl.scrollTop = chatEl.scrollHeight;
+  while (chatEl.children.length > CONFIG.nbMsgConserve) chatEl.firstElementChild.remove();
 }
 
 function handleLine(line) {

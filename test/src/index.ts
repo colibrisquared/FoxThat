@@ -36,6 +36,7 @@ const server = createServer(async (req, res) => {
     return;
   }
 
+
   try {
     const data = await readFile(file);
     res.writeHead(200, {
